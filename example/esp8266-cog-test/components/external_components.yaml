@@ -1,0 +1,10 @@
+# (external_components.yaml) Auto-created by ESPHome Studio Wizard
+#--------------------------------------------
+# https://esphome.io/components/external_components/
+#--------------------------------------------
+
+external_components:
+
+  #  https://github.com/atnel/atnel-cog-component
+  - source: github://atnel/atnel-cog-component
+    components: [atnel_cog_2x16_st7032]

@@ -1,0 +1,5 @@
+# ESPHome build cache and local credentials
+.esphome/
+firmware/
+secrets.yaml
+__pycache__/

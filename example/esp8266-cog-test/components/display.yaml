@@ -1,0 +1,24 @@
+# (display.yaml) Auto-created by ESPHome Studio Wizard
+#--------------------------------------------
+# https://esphome.io/components/display/
+#--------------------------------------------
+  - platform: atnel_cog_2x16_st7032
+    id: cog_lcd
+    address: 0x3E
+    contrast: 32
+    backlight_pin: GPIO14     # D5 on NodeMCU -> LED pin of the display
+    update_interval: 1s
+
+    lambda: |-
+      // Top line: time with seconds, bottom line: full date (time from NTP)
+      auto now = id(sntp_time).now();
+      if( now.is_valid() ) {
+        it.strftime(4, 0, "%H:%M:%S", now);
+        it.strftime(3, 1, "%d.%m.%Y", now);
+        // Backlight demo: off for one second in every fifth second
+        it.set_backlight( (now.second % 5) != 0 );
+      } else {
+        it.print(4, 0, "--:--:--");
+        it.print(3, 1, "--.--.----");
+        it.backlight();
+      }
